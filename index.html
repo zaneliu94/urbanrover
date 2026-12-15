@@ -42,14 +42,22 @@ main{margin:8px 8px 0;min-height:calc(100vh - 8px);min-height:calc(100lvh - 8px)
 /* The rover 's visual mass (the centre of its silhouette, averaged over the pictures it rests among) sits at the middle of the page's visible area (--c, worked out by the script in the head; half the large viewport without it), wherever that keeps its tallest angle inside the window. It is as wide as the window. A phone on its side (415 to 736 wide) gets it only as
    wide as its short height will hold, where it used to get three quarters of the width whatever its height, which made it small on
    an upright folding phone of that width. Short laptop windows keep three quarters of the width, as before. */
-:root{--w:calc(100vw - 16px)}
-@media (min-width:415px) and (max-width:736px){:root{--w:calc(76vw - 16px)}}
-@supports (width:min(1px,1lvh)){@media (min-width:415px) and (max-width:736px){:root{--w:min(calc(100vw - 16px),calc((100lvh - 96px)/.543))}}}
-@media (min-width:801px) and (max-width:1366px) and (max-height:768px){:root{--w:calc(76vw - 16px)}}
+:root{--w0:calc(100vw - 16px)}
+@media (min-width:415px) and (max-width:736px){:root{--w0:calc(76vw - 16px)}}
+@supports (width:min(1px,1lvh)){@media (min-width:415px) and (max-width:736px){:root{--w0:min(calc(100vw - 16px),calc((100lvh - 96px)/.543))}}}
+@media (min-width:801px) and (max-width:1366px) and (max-height:768px){:root{--w0:calc(76vw - 16px)}}
 /* An upright phone: the picture is a little wider than the window (its own empty margins run off the sides; nothing of the subject does
    at any angle), so the subject is as large as an upright screen allows. */
-@supports (width:min(1px,1lvh)){@media (max-width:736px) and (orientation:portrait){:root{--w:min(112vw,calc((100lvh - 96px)/.543))}}}
+@supports (width:min(1px,1lvh)){@media (max-width:736px) and (orientation:portrait){:root{--w0:min(112vw,calc((100lvh - 96px)/.543))}}}
+/* Never so wide that the rover taken apart (its tallest picture) does not fit the window's height: on a wide, short window the whole
+   take-apart view used to run off the top and bottom. */
+:root{--w:var(--w0)}
+@supports (width:min(1px,1lvh)){:root{--w:min(var(--w0),calc((100lvh - 64px)/.7325))}}
 html,body{overflow-x:hidden;overflow-x:clip}
+/* An upright phone: a finger on the picture only turns it, and never scrolls the page, whichever way it moves (it used to scroll whenever
+   the drag began a little up or down, which a thumb's arc usually does). The page is scrolled from the empty space above and below the
+   picture. A phone on its side keeps the old way, since there the picture fills the screen and there would be nowhere left to scroll from. */
+@media (orientation:portrait) and (pointer:coarse){.stage{touch-action:none}}
 
 /* ---- the hint: a capsule floating under the rover, until the rover is first touched. It sits just below the lowest the rover reaches at
    any angle, or 32px above the window's bottom edge where that would fall outside. It comes and goes as the fog page's bar does:
